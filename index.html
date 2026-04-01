@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>영어 듣기 채점 앱</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; color: #222; }
+    .screen { display: none; padding: 1.2rem; max-width: 480px; margin: 0 auto; }
+    .screen.active { display: block; }
+    h2 { font-size: 20px; font-weight: 600; margin-bottom: 1rem; }
+    input[type=text], input[type=number], input[type=date], select {
+      width: 100%; padding: 9px 12px; border: 1px solid #ddd;
+      border-radius: 8px; font-size: 15px; background: #fff;
+      color: #222; margin-top: 4px;
+    }
+    button {
+      cursor: pointer; border-radius: 8px; font-size: 14px;
+      font-weight: 500; padding: 9px 18px; border: 1px solid #ddd;
+      background: #fff; color: #222; transition: background 0.15s;
+    }
+    button:hover { background: #f0f0f0; }
+    .btn-primary { background: #222; color: #fff; border-color: #222; }
+    .btn-primary:hover { background: #444; }
+    .btn-sm { padding: 5px 12px; font-size: 13px; }
+    .card {
+      background: #fff; border: 1px solid #e5e5e5;
+      border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 12px;
+    }
+    .label { font-size: 13px; color: #666; margin-bottom: 2px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .student-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 8px; border-bottom: 1px solid #f0f0f0;
+      border-radius: 8px; cursor: pointer; transition: background 0.12s;
+    }
+    .student-row:last-child { border-bottom: none; }
+    .student-row:hover { background: #f7f7f7; }
+    .num-badge {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #f0f0f0; display: flex; align-items: center;
+      justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0;
+    }
+    .mark-btn {
+      width: 64px; height: 64px; border-radius: 50%; font-size: 26px;
+      border: 2px solid #ddd; background: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .mark-btn:hover { transform: scale(1.08); }
+    .mark-btn.selected-O { background: #e8f5e9; border-color: #4caf50; }
+    .mark-btn.selected-T { background: #fff8e1; border-color: #ff9800; }
+    .mark-btn.selected-X { background: #ffebee; border-color: #f44336; }
+    .history-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 0; border-bottom: 1px solid #f0f0f0;
+    }
+    .history-item:last-child { border-bottom: none; }
+    .badge-O {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #e8f5e9; color: #2e7d32; font-size: 16px; font-weight: 600;
+    }
+    .badge-T {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #fff8e1; color: #e65100; font-size: 14px; font-weight: 600;
+    }
+    .badge-X {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #ffebee; color: #c62828; font-size: 16px; font-weight: 600;
+    }
+    .stat-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .stat-card {
+      flex: 1; text-align: center; background: #f9f9f9;
+      border-radius: 8px; padding: 10px 6px;
+    }
+    .stat-num { font-size: 22px; font-weight: 600; }
+    .stat-lbl { font-size: 12px; color: #888; margin-top: 2px; }
+    .nav-back {
+      font-size: 13px; color: #888; cursor: pointer;
+      margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .nav-back:hover { color: #222; }
+    .section-title { font-size: 14px; font-weight: 600; color: #888; margin: 1rem 0 6px; }
+    .empty { font-size: 14px; color: #aaa; text-align: center; padding: 2rem 0; }
+    .tab-row { display: flex; gap: 8px; margin-bottom: 1rem; }
+    .tab {
+      flex: 1; padding: 8px; text-align: center; border-radius: 8px;
+      font-size: 13px; cursor: pointer; border: 1px solid #ddd;
+      background: #fff; color: #888;
+    }
+    .tab.active { background: #222; color: #fff; border-color: #222; }
+    .delete-btn {
+      font-size: 12px; color: #bbb; background: none;
+      border: none; cursor: pointer; padding: 4px 8px;
+    }
+    .delete-btn:hover { color: #f44336; }
+    .save-msg-ok { font-size: 13px; text-align: center; margin-top: 8px; color: #2e7d32; }
+
+    /* 달력 */
+    .cal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-title { font-size: 15px; font-weight: 600; }
+    .cal-nav {
+      background: none; border: 1px solid #ddd; border-radius: 6px;
+      padding: 4px 12px; font-size: 17px; cursor: pointer; color: #444;
+    }
+    .cal-nav:hover { background: #f0f0f0; }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 3px; text-align: center;
+    }
+    .cal-day-name { font-size: 11px; color: #aaa; font-weight: 600; padding: 4px 0; }
+    .cal-day-name:first-child { color: #f44336; }
+    .cal-day-name:last-child { color: #1976d2; }
+    .cal-cell {
+      aspect-ratio: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-radius: 8px; position: relative; cursor: default;
+    }
+    .cal-cell.has-record { cursor: pointer; }
+    .cal-cell.has-record:hover { opacity: 0.8; }
+    .cal-cell.today { border: 2px solid #222; }
+    .cal-cell .cal-num { font-size: 11px; font-weight: 500; line-height: 1; }
+    .cal-cell .cal-mark { font-size: 13px; line-height: 1; margin-top: 1px; }
+    .cal-cell.mark-O { background: #e8f5e9; }
+    .cal-cell.mark-T { background: #fff8e1; }
+    .cal-cell.mark-X { background: #ffebee; }
+    .cal-cell.sun .cal-num { color: #f44336; }
+    .cal-cell.sat .cal-num { color: #1976d2; }
+    .cal-legend {
+      display: flex; gap: 12px; margin-top: 12px; font-size: 12px;
+      color: #888; justify-content: center;
+    }
+    .cal-legend span { display: flex; align-items: center; gap: 4px; }
+    .cal-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* 모달 */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center; z-index: 999;
+    }
+    .modal {
+      background: #fff; border-radius: 14px; padding: 1.4rem 1.5rem; width: 300px;
+    }
+    .modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 1rem; }
+    .modal-mark-row { display: flex; gap: 12px; justify-content: center; margin: 1rem 0; }
+    .modal-mark-btn {
+      width: 52px; height: 52px; border-radius: 50%; font-size: 22px;
+      border: 2px solid #ddd; background: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+    }
+    .modal-mark-btn:hover { transform: scale(1.08); }
+    .modal-mark-btn.selected-O { background: #e8f5e9; border-color: #4caf50; }
+    .modal-mark-btn.selected-T { background: #fff8e1; border-color: #ff9800; }
+    .modal-mark-btn.selected-X { background: #ffebee; border-color: #f44336; }
+    .modal-btns { display: flex; gap: 8px; margin-top: 1rem; }
+    .modal-btns button { flex: 1; }
+
+    /* 전체기록 학생 카드 */
+    .rec-student-card {
+      background: #fff; border: 1px solid #e5e5e5; border-radius: 12px;
+      padding: 0.9rem 1.1rem; margin-bottom: 10px; cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .rec-student-card:hover { border-color: #bbb; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .rec-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .rec-card-bottom { display: flex; gap: 14px; font-size: 13px; color: #888; }
+  </style>
+</head>
+<body>
+
+<!-- 메인 화면 -->
+<div id="screen-main" class="screen active" style="padding-top:2rem;">
+  <h2>📋 영어 듣기 채점 앱</h2>
+  <p style="font-size:14px;color:#888;margin-bottom:1.5rem;">
+    번호를 입력해 로그인하거나<br>선생님 모드에서 명단을 관리하세요.
+  </p>
+  <div class="card">
+    <div class="label">학생 번호 입력</div>
+    <div class="row" style="margin-top:6px;">
+      <input type="number" id="login-num" placeholder="예: 15" min="1" style="flex:1;" />
+      <button class="btn-primary" onclick="studentLogin()">입력</button>
+    </div>
+    <p id="login-err" style="font-size:12px;color:#f44336;margin-top:6px;display:none;">등록되지 않은 번호입니다.</p>
+  </div>
+  <div style="text-align:center;margin:1.2rem 0;font-size:13px;color:#aaa;">또는</div>
+  <button onclick="showScreen('screen-teacher')" style="width:100%;padding:11px;">선생님 모드 →</button>
+</div>
+
+<!-- 선생님 화면 -->
+<div id="screen-teacher" class="screen">
+  <span class="nav-back" onclick="showScreen('screen-main')">← 뒤로</span>
+  <h2>선생님 모드</h2>
+  <div class="tab-row">
+    <button class="tab active" id="tab-roster" onclick="switchTab('roster')">명단 관리</button>
+    <button class="tab" id="tab-records" onclick="switchTab('records')">전체 기록</button>
+  </div>
+  <div id="panel-roster">
+    <div class="card">
+      <div class="label">학생 추가</div>
+      <div class="row" style="margin-top:6px;">
+        <input type="number" id="add-num" placeholder="번호" style="width:75px;" min="1" />
+        <input type="text" id="add-name" placeholder="이름" style="flex:1;" />
+        <button class="btn-primary btn-sm" onclick="addStudent()">추가</button>
+      </div>
+      <p id="add-err" style="font-size:12px;color:#f44336;margin-top:6px;display:none;"></p>
+    </div>
+    <div class="card">
+      <div id="roster-list"><div class="empty">등록된 학생이 없습니다</div></div>
+    </div>
+  </div>
+  <div id="panel-records" style="display:none;">
+    <div id="all-records-list"></div>
+  </div>
+</div>
+
+<!-- 선생님 - 학생 상세 화면 -->
+<div id="screen-teacher-detail" class="screen">
+  <span class="nav-back" onclick="backToTeacher()">← 전체 기록</span>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.4rem;">
+    <div class="num-badge" id="td-badge" style="width:36px;height:36px;font-size:15px;"></div>
+    <h2 id="td-title" style="margin-bottom:0;"></h2>
+  </div>
+
+  <!-- 통계 -->
+  <div class="stat-row" id="td-stats"></div>
+
+  <!-- 달력 -->
+  <div class="section-title" style="margin-top:0.5rem;">달력으로 보기</div>
+  <div class="card">
+    <div class="cal-header">
+      <button class="cal-nav" onclick="changeTdMonth(-1)">&#8249;</button>
+      <div class="cal-title" id="td-cal-title"></div>
+      <button class="cal-nav" onclick="changeTdMonth(1)">&#8250;</button>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-day-name">일</div><div class="cal-day-name">월</div>
+      <div class="cal-day-name">화</div><div class="cal-day-name">수</div>
+      <div class="cal-day-name">목</div><div class="cal-day-name">금</div>
+      <div class="cal-day-name">토</div>
+    </div>
+    <div class="cal-grid" id="td-cal-body" style="margin-top:3px;"></div>
+    <div class="cal-legend">
+      <span><i style="background:#e8f5e9;"></i>○ 다 맞음</span>
+      <span><i style="background:#fff8e1;"></i>△ 1~2개</span>
+      <span><i style="background:#ffebee;"></i>✕ 3개+</span>
+    </div>
+  </div>
+
+  <!-- 전체 기록 목록 -->
+  <div class="section-title">전체 기록 목록</div>
+  <div class="card">
+    <div id="td-history"></div>
+  </div>
+</div>
+
+<!-- 학생 화면 -->
+<div id="screen-student" class="screen">
+  <span class="nav-back" onclick="showScreen('screen-main')">← 로그아웃</span>
+  <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:1.2rem;">
+    <h2 id="student-title" style="margin-bottom:0;"></h2>
+    <span style="font-size:13px;color:#888;" id="today-date"></span>
+  </div>
+
+  <!-- 오늘 입력 -->
+  <div class="card">
+    <div class="section-title" style="margin-top:0;">오늘 결과 입력</div>
+    <div style="display:flex;gap:20px;justify-content:center;padding:0.8rem 0;">
+      <div style="text-align:center;">
+        <button class="mark-btn" id="btn-O" onclick="selectMark('O')">○</button>
+        <div style="font-size:12px;margin-top:6px;color:#888;">다 맞음</div>
+      </div>
+      <div style="text-align:center;">
+        <button class="mark-btn" id="btn-T" onclick="selectMark('T')">△</button>
+        <div style="font-size:12px;margin-top:6px;color:#888;">1~2개 틀림</div>
+      </div>
+      <div style="text-align:center;">
+        <button class="mark-btn" id="btn-X" onclick="selectMark('X')">✕</button>
+        <div style="font-size:12px;margin-top:6px;color:#888;">3개 이상 틀림</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="save-btn" onclick="saveRecord()" style="width:100%;margin-top:4px;display:none;">저장</button>
+    <p id="save-msg" class="save-msg-ok" style="display:none;"></p>
+  </div>
+
+  <!-- 이전 날짜 추가 -->
+  <div class="card">
+    <div class="section-title" style="margin-top:0;">이전 날짜 기록 추가</div>
+    <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+      <div style="flex:1;min-width:130px;">
+        <div class="label">날짜 선택</div>
+        <input type="date" id="past-date" />
+      </div>
+      <div style="flex:1;min-width:120px;">
+        <div class="label">결과</div>
+        <select id="past-mark" style="margin-top:4px;">
+          <option value="">선택</option>
+          <option value="O">○ 다 맞음</option>
+          <option value="T">△ 1~2개 틀림</option>
+          <option value="X">✕ 3개 이상 틀림</option>
+        </select>
+      </div>
+      <button class="btn-primary btn-sm" onclick="savePastRecord()" style="margin-bottom:1px;">추가</button>
+    </div>
+    <p id="past-err" style="font-size:12px;color:#f44336;margin-top:6px;display:none;"></p>
+    <p id="past-msg" style="font-size:12px;color:#2e7d32;margin-top:6px;display:none;"></p>
+  </div>
+
+  <!-- 달력 -->
+  <div class="section-title">달력으로 보기</div>
+  <div class="card">
+    <div class="cal-header">
+      <button class="cal-nav" onclick="changeMonth(-1)">&#8249;</button>
+      <div class="cal-title" id="cal-title"></div>
+      <button class="cal-nav" onclick="changeMonth(1)">&#8250;</button>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-day-name">일</div><div class="cal-day-name">월</div>
+      <div class="cal-day-name">화</div><div class="cal-day-name">수</div>
+      <div class="cal-day-name">목</div><div class="cal-day-name">금</div>
+      <div class="cal-day-name">토</div>
+    </div>
+    <div class="cal-grid" id="cal-body" style="margin-top:3px;"></div>
+    <div class="cal-legend">
+      <span><i style="background:#e8f5e9;"></i>○ 다 맞음</span>
+      <span><i style="background:#fff8e1;"></i>△ 1~2개</span>
+      <span><i style="background:#ffebee;"></i>✕ 3개+</span>
+    </div>
+  </div>
+
+  <!-- 내 기록 -->
+  <div class="section-title">내 기록</div>
+  <div class="card">
+    <div class="stat-row" id="my-stats"></div>
+    <div id="my-history"></div>
+  </div>
+</div>
+
+<!-- 수정 모달 (학생용) -->
+<div class="modal-bg" id="edit-modal" style="display:none;" onclick="closeModalBg(event)">
+  <div class="modal">
+    <h3 id="modal-title">기록 수정</h3>
+    <div class="modal-mark-row">
+      <div style="text-align:center;">
+        <button class="modal-mark-btn" id="mbtn-O" onclick="selectModalMark('O')">○</button>
+        <div style="font-size:11px;margin-top:4px;color:#888;">다 맞음</div>
+      </div>
+      <div style="text-align:center;">
+        <button class="modal-mark-btn" id="mbtn-T" onclick="selectModalMark('T')">△</button>
+        <div style="font-size:11px;margin-top:4px;color:#888;">1~2개</div>
+      </div>
+      <div style="text-align:center;">
+        <button class="modal-mark-btn" id="mbtn-X" onclick="selectModalMark('X')">✕</button>
+        <div style="font-size:11px;margin-top:4px;color:#888;">3개+</div>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button onclick="deleteModalRecord()" style="color:#f44336;border-color:#ffcdd2;font-size:13px;">삭제</button>
+      <button onclick="closeModal()" style="font-size:13px;">취소</button>
+      <button class="btn-primary" onclick="saveModalRecord()" style="font-size:13px;">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let state = { students: {}, records: {} };
+  let currentStudent = null;
+  let selectedMark = null;
+  let calYear, calMonth;
+  let modalDate = null, modalMark = null;
+  let modalOwner = null; // 'student' or 'teacher'
+
+  // 선생님 상세용
+  let tdStudent = null;
+  let tdCalYear, tdCalMonth;
+
+  function loadState() {
+    try {
+      const s = localStorage.getItem('el_students');
+      const r = localStorage.getItem('el_records');
+      if (s) state.students = JSON.parse(s);
+      if (r) state.records = JSON.parse(r);
+    } catch(e) {}
+  }
+  function saveState() {
+    try {
+      localStorage.setItem('el_students', JSON.stringify(state.students));
+      localStorage.setItem('el_records', JSON.stringify(state.records));
+    } catch(e) {}
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function getToday() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function formatDate(str) {
+    const [y, m, d] = str.split('-');
+    return `${y}년 ${parseInt(m)}월 ${parseInt(d)}일`;
+  }
+
+  // ── 학생 로그인 ─────────────────────────────
+  function studentLogin() {
+    const num = document.getElementById('login-num').value.trim();
+    const err = document.getElementById('login-err');
+    if (!state.students[num]) { err.style.display = 'block'; return; }
+    err.style.display = 'none';
+    openStudentScreen(num);
+  }
+
+  function openStudentScreen(num) {
+    currentStudent = num;
+    selectedMark = null;
+    document.getElementById('student-title').textContent = `${num}번 ${state.students[num].name}`;
+    document.getElementById('today-date').textContent = formatDate(getToday());
+    document.getElementById('save-btn').style.display = 'none';
+    document.getElementById('save-msg').style.display = 'none';
+    document.getElementById('past-err').style.display = 'none';
+    document.getElementById('past-msg').style.display = 'none';
+    document.getElementById('past-date').value = '';
+    document.getElementById('past-mark').value = '';
+
+    const today = getToday();
+    const existing = (state.records[num] || {})[today];
+    if (existing) {
+      selectedMark = existing;
+      ['O','T','X'].forEach(x => {
+        document.getElementById('btn-'+x).className = 'mark-btn' + (x===existing ? ' selected-'+x : '');
+      });
+      const msg = document.getElementById('save-msg');
+      msg.textContent = `✓ 오늘 기록: ${existing==='O'?'○ 다 맞음':existing==='T'?'△ 1~2개 틀림':'✕ 3개 이상 틀림'}`;
+      msg.style.display = 'block';
+    } else {
+      ['O','T','X'].forEach(m => { document.getElementById('btn-'+m).className = 'mark-btn'; });
+    }
+
+    const now = new Date();
+    calYear = now.getFullYear();
+    calMonth = now.getMonth();
+    renderCalendar();
+    renderMyHistory(num);
+    showScreen('screen-student');
+  }
+
+  function selectMark(m) {
+    selectedMark = m;
+    ['O','T','X'].forEach(x => {
+      document.getElementById('btn-'+x).className = 'mark-btn' + (x===m ? ' selected-'+x : '');
+    });
+    document.getElementById('save-btn').style.display = 'block';
+    document.getElementById('save-msg').style.display = 'none';
+  }
+
+  function saveRecord() {
+    if (!selectedMark || !currentStudent) return;
+    const today = getToday();
+    if (!state.records[currentStudent]) state.records[currentStudent] = {};
+    state.records[currentStudent][today] = selectedMark;
+    saveState();
+    const msg = document.getElementById('save-msg');
+    msg.textContent = `✓ ${formatDate(today)} 기록이 저장되었습니다.`;
+    msg.style.display = 'block';
+    document.getElementById('save-btn').style.display = 'none';
+    renderCalendar();
+    renderMyHistory(currentStudent);
+  }
+
+  function savePastRecord() {
+    const dateVal = document.getElementById('past-date').value;
+    const markVal = document.getElementById('past-mark').value;
+    const err = document.getElementById('past-err');
+    const msg = document.getElementById('past-msg');
+    err.style.display = 'none'; msg.style.display = 'none';
+    if (!dateVal) { err.textContent = '날짜를 선택하세요.'; err.style.display = 'block'; return; }
+    if (!markVal) { err.textContent = '결과를 선택하세요.'; err.style.display = 'block'; return; }
+    if (!state.records[currentStudent]) state.records[currentStudent] = {};
+    state.records[currentStudent][dateVal] = markVal;
+    saveState();
+    msg.textContent = `✓ ${formatDate(dateVal)} 기록이 추가되었습니다.`;
+    msg.style.display = 'block';
+    document.getElementById('past-date').value = '';
+    document.getElementById('past-mark').value = '';
+    renderCalendar();
+    renderMyHistory(currentStudent);
+  }
+
+  // ── 학생 달력 ───────────────────────────────
+  function changeMonth(dir) {
+    calMonth += dir;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    if (calMonth < 0)  { calMonth = 11; calYear--; }
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    renderCalendarFor('cal-title', 'cal-body', calYear, calMonth, currentStudent, 'student');
+  }
+
+  // ── 선생님 상세 화면 ────────────────────────
+  function openTeacherDetail(num) {
+    tdStudent = num;
+    const s = state.students[num];
+    document.getElementById('td-badge').textContent = num;
+    document.getElementById('td-title').textContent = `${num}번 ${s.name}`;
+    const now = new Date();
+    tdCalYear = now.getFullYear();
+    tdCalMonth = now.getMonth();
+    renderTdStats();
+    renderTdCalendar();
+    renderTdHistory();
+    showScreen('screen-teacher-detail');
+  }
+
+  function backToTeacher() {
+    showScreen('screen-teacher');
+    if (document.getElementById('tab-records').classList.contains('active') ||
+        document.getElementById('panel-records').style.display === 'block') {
+      renderAllRecords();
+    }
+  }
+
+  function renderTdStats() {
+    const records = state.records[tdStudent] || {};
+    const dates = Object.keys(records);
+    const counts = { O:0, T:0, X:0 };
+    dates.forEach(d => counts[records[d]]++);
+    document.getElementById('td-stats').innerHTML = `
+      <div class="stat-card"><div class="stat-num" style="color:#2e7d32;">${counts.O}</div><div class="stat-lbl">○ 다 맞음</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#e65100;">${counts.T}</div><div class="stat-lbl">△ 1~2개</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#c62828;">${counts.X}</div><div class="stat-lbl">✕ 3개+</div></div>
+      <div class="stat-card"><div class="stat-num">${dates.length}</div><div class="stat-lbl">총 횟수</div></div>
+    `;
+  }
+
+  function changeTdMonth(dir) {
+    tdCalMonth += dir;
+    if (tdCalMonth > 11) { tdCalMonth = 0; tdCalYear++; }
+    if (tdCalMonth < 0)  { tdCalMonth = 11; tdCalYear--; }
+    renderTdCalendar();
+  }
+
+  function renderTdCalendar() {
+    renderCalendarFor('td-cal-title', 'td-cal-body', tdCalYear, tdCalMonth, tdStudent, 'teacher');
+  }
+
+  function renderTdHistory() {
+    const records = state.records[tdStudent] || {};
+    const dates = Object.keys(records).sort().reverse();
+    const el = document.getElementById('td-history');
+    if (dates.length === 0) { el.innerHTML = '<div class="empty">기록이 없습니다</div>'; return; }
+    el.innerHTML = dates.map(d => `
+      <div class="history-item">
+        <span style="font-size:14px;">${formatDate(d)}</span>
+        <span class="badge-${records[d]}">${records[d]==='O'?'○':records[d]==='T'?'△':'✕'}</span>
+      </div>
+    `).join('');
+  }
+
+  // ── 공통 달력 렌더 ──────────────────────────
+  function renderCalendarFor(titleId, bodyId, year, month, studentNum, owner) {
+    document.getElementById(titleId).textContent = `${year}년 ${month+1}월`;
+    const records = state.records[studentNum] || {};
+    const today = getToday();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month+1, 0).getDate();
+    let html = '';
+    for (let i = 0; i < firstDay; i++) html += '<div class="cal-cell empty"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const mark = records[dateStr];
+      const dow = (firstDay + d - 1) % 7;
+      const cls = [
+        'cal-cell',
+        dow===0 ? 'sun' : dow===6 ? 'sat' : '',
+        mark ? 'mark-'+mark : '',
+        dateStr===today ? 'today' : '',
+        mark ? 'has-record' : ''
+      ].filter(Boolean).join(' ');
+      const click = mark ? `onclick="openEditModal('${dateStr}','${mark}','${owner}')"` : '';
+      html += `<div class="${cls}" ${click}>
+        <span class="cal-num">${d}</span>
+        ${mark ? `<span class="cal-mark">${mark==='O'?'○':mark==='T'?'△':'✕'}</span>` : ''}
+      </div>`;
+    }
+    document.getElementById(bodyId).innerHTML = html;
+  }
+
+  // ── 수정 모달 ───────────────────────────────
+  function openEditModal(dateStr, mark, owner) {
+    modalDate = dateStr;
+    modalMark = mark;
+    modalOwner = owner;
+    document.getElementById('modal-title').textContent = `${formatDate(dateStr)} 수정`;
+    ['O','T','X'].forEach(x => {
+      document.getElementById('mbtn-'+x).className = 'modal-mark-btn' + (x===mark ? ' selected-'+x : '');
+    });
+    document.getElementById('edit-modal').style.display = 'flex';
+  }
+
+  function selectModalMark(m) {
+    modalMark = m;
+    ['O','T','X'].forEach(x => {
+      document.getElementById('mbtn-'+x).className = 'modal-mark-btn' + (x===m ? ' selected-'+x : '');
+    });
+  }
+
+  function saveModalRecord() {
+    if (!modalDate || !modalMark) return;
+    const target = modalOwner === 'teacher' ? tdStudent : currentStudent;
+    if (!state.records[target]) state.records[target] = {};
+    state.records[target][modalDate] = modalMark;
+    saveState();
+    closeModal();
+    if (modalOwner === 'teacher') {
+      renderTdStats(); renderTdCalendar(); renderTdHistory();
+    } else {
+      renderCalendar(); renderMyHistory(currentStudent);
+    }
+  }
+
+  function deleteModalRecord() {
+    if (!modalDate) return;
+    if (!confirm(`${formatDate(modalDate)} 기록을 삭제할까요?`)) return;
+    const target = modalOwner === 'teacher' ? tdStudent : currentStudent;
+    delete state.records[target][modalDate];
+    saveState();
+    closeModal();
+    if (modalOwner === 'teacher') {
+      renderTdStats(); renderTdCalendar(); renderTdHistory();
+    } else {
+      renderCalendar(); renderMyHistory(currentStudent);
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('edit-modal').style.display = 'none';
+    modalDate = null; modalMark = null; modalOwner = null;
+  }
+  function closeModalBg(e) {
+    if (e.target.id === 'edit-modal') closeModal();
+  }
+
+  // ── 학생 내 기록 ────────────────────────────
+  function renderMyHistory(num) {
+    const records = state.records[num] || {};
+    const dates = Object.keys(records).sort().reverse();
+    const counts = { O:0, T:0, X:0 };
+    dates.forEach(d => counts[records[d]]++);
+    document.getElementById('my-stats').innerHTML = `
+      <div class="stat-card"><div class="stat-num" style="color:#2e7d32;">${counts.O}</div><div class="stat-lbl">○ 다 맞음</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#e65100;">${counts.T}</div><div class="stat-lbl">△ 1~2개</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#c62828;">${counts.X}</div><div class="stat-lbl">✕ 3개+</div></div>
+    `;
+    const histEl = document.getElementById('my-history');
+    if (dates.length === 0) { histEl.innerHTML = '<div class="empty">아직 기록이 없습니다</div>'; return; }
+    histEl.innerHTML = dates.map(d => `
+      <div class="history-item">
+        <span style="font-size:14px;">${formatDate(d)}</span>
+        <span class="badge-${records[d]}">${records[d]==='O'?'○':records[d]==='T'?'△':'✕'}</span>
+      </div>
+    `).join('');
+  }
+
+  // ── 명단 관리 ───────────────────────────────
+  function addStudent() {
+    const num = document.getElementById('add-num').value.trim();
+    const name = document.getElementById('add-name').value.trim();
+    const err = document.getElementById('add-err');
+    if (!num||isNaN(num)) { err.textContent='번호를 입력하세요.'; err.style.display='block'; return; }
+    if (!name) { err.textContent='이름을 입력하세요.'; err.style.display='block'; return; }
+    if (state.students[num]) { err.textContent='이미 등록된 번호입니다.'; err.style.display='block'; return; }
+    err.style.display='none';
+    state.students[num] = { name };
+    saveState();
+    document.getElementById('add-num').value='';
+    document.getElementById('add-name').value='';
+    renderRoster();
+  }
+
+  function removeStudent(num) {
+    if (!confirm(`${num}번 ${state.students[num].name} 학생을 삭제할까요?`)) return;
+    delete state.students[num]; delete state.records[num];
+    saveState(); renderRoster();
+  }
+
+  function renderRoster() {
+    const nums = Object.keys(state.students).sort((a,b) => parseInt(a)-parseInt(b));
+    const el = document.getElementById('roster-list');
+    if (nums.length===0) { el.innerHTML='<div class="empty">등록된 학생이 없습니다</div>'; return; }
+    el.innerHTML = nums.map(n => `
+      <div class="student-row" onclick="openTeacherDetail('${n}')">
+        <div class="num-badge">${n}</div>
+        <span style="flex:1;font-size:14px;">${state.students[n].name}</span>
+        <span style="font-size:12px;color:#aaa;margin-right:4px;">기록 보기 →</span>
+        <button class="delete-btn" onclick="event.stopPropagation();removeStudent('${n}')">삭제</button>
+      </div>
+    `).join('');
+  }
+
+  // ── 전체 기록 탭 ────────────────────────────
+  function renderAllRecords() {
+    const el = document.getElementById('all-records-list');
+    const nums = Object.keys(state.students).sort((a,b) => parseInt(a)-parseInt(b));
+    if (nums.length===0) { el.innerHTML='<div class="empty">등록된 학생이 없습니다</div>'; return; }
+    el.innerHTML = nums.map(n => {
+      const records = state.records[n]||{};
+      const dates = Object.keys(records).sort().reverse();
+      const counts = {O:0,T:0,X:0};
+      dates.forEach(d => counts[records[d]]++);
+      const recent = dates.slice(0,3).map(d =>
+        `<span class="badge-${records[d]}">${records[d]==='O'?'○':records[d]==='T'?'△':'✕'}</span>`
+      ).join('');
+      return `
+        <div class="rec-student-card" onclick="openTeacherDetail('${n}')">
+          <div class="rec-card-top">
+            <div class="num-badge">${n}</div>
+            <span style="font-weight:600;font-size:14px;">${state.students[n].name}</span>
+            <span style="margin-left:auto;display:flex;gap:4px;align-items:center;">${recent}</span>
+          </div>
+          <div class="rec-card-bottom">
+            <span style="color:#2e7d32;">○ ${counts.O}회</span>
+            <span style="color:#e65100;">△ ${counts.T}회</span>
+            <span style="color:#c62828;">✕ ${counts.X}회</span>
+            <span style="margin-left:auto;">총 ${dates.length}회 · 상세 보기 →</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function switchTab(t) {
+    document.getElementById('tab-roster').classList.toggle('active', t==='roster');
+    document.getElementById('tab-records').classList.toggle('active', t==='records');
+    document.getElementById('panel-roster').style.display = t==='roster'?'block':'none';
+    document.getElementById('panel-records').style.display = t==='records'?'block':'none';
+    if (t==='records') renderAllRecords();
+  }
+
+  loadState();
+  renderRoster();
+</script>
+</body>
+</html>
