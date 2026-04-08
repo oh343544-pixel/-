@@ -12,22 +12,17 @@
     h2 { font-size: 20px; font-weight: 600; margin-bottom: 1rem; }
     input[type=text], input[type=number], input[type=date], select {
       width: 100%; padding: 9px 12px; border: 1px solid #ddd;
-      border-radius: 8px; font-size: 15px; background: #fff;
-      color: #222; margin-top: 4px;
+      border-radius: 8px; font-size: 15px; background: #fff; color: #222; margin-top: 4px;
     }
     button {
-      cursor: pointer; border-radius: 8px; font-size: 14px;
-      font-weight: 500; padding: 9px 18px; border: 1px solid #ddd;
-      background: #fff; color: #222; transition: background 0.15s;
+      cursor: pointer; border-radius: 8px; font-size: 14px; font-weight: 500;
+      padding: 9px 18px; border: 1px solid #ddd; background: #fff; color: #222; transition: background 0.15s;
     }
     button:hover { background: #f0f0f0; }
     .btn-primary { background: #222; color: #fff; border-color: #222; }
     .btn-primary:hover { background: #444; }
     .btn-sm { padding: 5px 12px; font-size: 13px; }
-    .card {
-      background: #fff; border: 1px solid #e5e5e5;
-      border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 12px;
-    }
+    .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 12px; }
     .label { font-size: 13px; color: #666; margin-bottom: 2px; }
     .row { display: flex; gap: 8px; align-items: center; }
     .student-row {
@@ -38,15 +33,14 @@
     .student-row:last-child { border-bottom: none; }
     .student-row:hover { background: #f7f7f7; }
     .num-badge {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: #f0f0f0; display: flex; align-items: center;
-      justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 50%; background: #f0f0f0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; flex-shrink: 0;
     }
     .mark-btn {
       width: 64px; height: 64px; border-radius: 50%; font-size: 26px;
       border: 2px solid #ddd; background: #fff; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.15s;
+      display: flex; align-items: center; justify-content: center; transition: all 0.15s;
     }
     .mark-btn:hover { transform: scale(1.08); }
     .mark-btn.selected-O { background: #e8f5e9; border-color: #4caf50; }
@@ -57,120 +51,63 @@
       padding: 9px 0; border-bottom: 1px solid #f0f0f0;
     }
     .history-item:last-child { border-bottom: none; }
-    .badge-O {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 50%;
-      background: #e8f5e9; color: #2e7d32; font-size: 16px; font-weight: 600;
-    }
-    .badge-T {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 50%;
-      background: #fff8e1; color: #e65100; font-size: 14px; font-weight: 600;
-    }
-    .badge-X {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 50%;
-      background: #ffebee; color: #c62828; font-size: 16px; font-weight: 600;
-    }
+    .badge-O { display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#e8f5e9;color:#2e7d32;font-size:16px;font-weight:600; }
+    .badge-T { display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff8e1;color:#e65100;font-size:14px;font-weight:600; }
+    .badge-X { display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#ffebee;color:#c62828;font-size:16px;font-weight:600; }
     .stat-row { display: flex; gap: 8px; margin-bottom: 12px; }
-    .stat-card {
-      flex: 1; text-align: center; background: #f9f9f9;
-      border-radius: 8px; padding: 10px 6px;
-    }
+    .stat-card { flex:1;text-align:center;background:#f9f9f9;border-radius:8px;padding:10px 6px; }
     .stat-num { font-size: 22px; font-weight: 600; }
     .stat-lbl { font-size: 12px; color: #888; margin-top: 2px; }
-    .nav-back {
-      font-size: 13px; color: #888; cursor: pointer;
-      margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 4px;
-    }
+    .nav-back { font-size:13px;color:#888;cursor:pointer;margin-bottom:1rem;display:inline-flex;align-items:center;gap:4px; }
     .nav-back:hover { color: #222; }
     .section-title { font-size: 14px; font-weight: 600; color: #888; margin: 1rem 0 6px; }
     .empty { font-size: 14px; color: #aaa; text-align: center; padding: 2rem 0; }
     .tab-row { display: flex; gap: 8px; margin-bottom: 1rem; }
-    .tab {
-      flex: 1; padding: 8px; text-align: center; border-radius: 8px;
-      font-size: 13px; cursor: pointer; border: 1px solid #ddd;
-      background: #fff; color: #888;
-    }
+    .tab { flex:1;padding:8px;text-align:center;border-radius:8px;font-size:13px;cursor:pointer;border:1px solid #ddd;background:#fff;color:#888; }
     .tab.active { background: #222; color: #fff; border-color: #222; }
-    .delete-btn {
-      font-size: 12px; color: #bbb; background: none;
-      border: none; cursor: pointer; padding: 4px 8px;
-    }
+    .delete-btn { font-size:12px;color:#bbb;background:none;border:none;cursor:pointer;padding:4px 8px; }
     .delete-btn:hover { color: #f44336; }
     .save-msg-ok { font-size: 13px; text-align: center; margin-top: 8px; color: #2e7d32; }
-
+    .loading { font-size:14px;color:#888;text-align:center;padding:1rem 0; }
     /* 달력 */
-    .cal-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 10px;
-    }
+    .cal-header { display:flex;align-items:center;justify-content:space-between;margin-bottom:10px; }
     .cal-title { font-size: 15px; font-weight: 600; }
-    .cal-nav {
-      background: none; border: 1px solid #ddd; border-radius: 6px;
-      padding: 4px 12px; font-size: 17px; cursor: pointer; color: #444;
-    }
+    .cal-nav { background:none;border:1px solid #ddd;border-radius:6px;padding:4px 12px;font-size:17px;cursor:pointer;color:#444; }
     .cal-nav:hover { background: #f0f0f0; }
-    .cal-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr);
-      gap: 3px; text-align: center;
-    }
-    .cal-day-name { font-size: 11px; color: #aaa; font-weight: 600; padding: 4px 0; }
+    .cal-grid { display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center; }
+    .cal-day-name { font-size:11px;color:#aaa;font-weight:600;padding:4px 0; }
     .cal-day-name:first-child { color: #f44336; }
     .cal-day-name:last-child { color: #1976d2; }
-    .cal-cell {
-      aspect-ratio: 1; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      border-radius: 8px; position: relative; cursor: default;
-    }
+    .cal-cell { aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;position:relative;cursor:default; }
     .cal-cell.has-record { cursor: pointer; }
     .cal-cell.has-record:hover { opacity: 0.8; }
     .cal-cell.today { border: 2px solid #222; }
-    .cal-cell .cal-num { font-size: 11px; font-weight: 500; line-height: 1; }
-    .cal-cell .cal-mark { font-size: 13px; line-height: 1; margin-top: 1px; }
+    .cal-cell .cal-num { font-size:11px;font-weight:500;line-height:1; }
+    .cal-cell .cal-mark { font-size:13px;line-height:1;margin-top:1px; }
     .cal-cell.mark-O { background: #e8f5e9; }
     .cal-cell.mark-T { background: #fff8e1; }
     .cal-cell.mark-X { background: #ffebee; }
     .cal-cell.sun .cal-num { color: #f44336; }
     .cal-cell.sat .cal-num { color: #1976d2; }
-    .cal-legend {
-      display: flex; gap: 12px; margin-top: 12px; font-size: 12px;
-      color: #888; justify-content: center;
-    }
-    .cal-legend span { display: flex; align-items: center; gap: 4px; }
-    .cal-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-
+    .cal-legend { display:flex;gap:12px;margin-top:12px;font-size:12px;color:#888;justify-content:center; }
+    .cal-legend span { display:flex;align-items:center;gap:4px; }
+    .cal-legend i { width:12px;height:12px;border-radius:3px;display:inline-block; }
     /* 모달 */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.35);
-      display: flex; align-items: center; justify-content: center; z-index: 999;
-    }
-    .modal {
-      background: #fff; border-radius: 14px; padding: 1.4rem 1.5rem; width: 300px;
-    }
-    .modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 1rem; }
-    .modal-mark-row { display: flex; gap: 12px; justify-content: center; margin: 1rem 0; }
-    .modal-mark-btn {
-      width: 52px; height: 52px; border-radius: 50%; font-size: 22px;
-      border: 2px solid #ddd; background: #fff; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; transition: all 0.15s;
-    }
+    .modal-bg { position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:999; }
+    .modal { background:#fff;border-radius:14px;padding:1.4rem 1.5rem;width:300px; }
+    .modal h3 { font-size:16px;font-weight:600;margin-bottom:1rem; }
+    .modal-mark-row { display:flex;gap:12px;justify-content:center;margin:1rem 0; }
+    .modal-mark-btn { width:52px;height:52px;border-radius:50%;font-size:22px;border:2px solid #ddd;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s; }
     .modal-mark-btn:hover { transform: scale(1.08); }
-    .modal-mark-btn.selected-O { background: #e8f5e9; border-color: #4caf50; }
-    .modal-mark-btn.selected-T { background: #fff8e1; border-color: #ff9800; }
-    .modal-mark-btn.selected-X { background: #ffebee; border-color: #f44336; }
-    .modal-btns { display: flex; gap: 8px; margin-top: 1rem; }
+    .modal-mark-btn.selected-O { background:#e8f5e9;border-color:#4caf50; }
+    .modal-mark-btn.selected-T { background:#fff8e1;border-color:#ff9800; }
+    .modal-mark-btn.selected-X { background:#ffebee;border-color:#f44336; }
+    .modal-btns { display:flex;gap:8px;margin-top:1rem; }
     .modal-btns button { flex: 1; }
-
-    /* 전체기록 학생 카드 */
-    .rec-student-card {
-      background: #fff; border: 1px solid #e5e5e5; border-radius: 12px;
-      padding: 0.9rem 1.1rem; margin-bottom: 10px; cursor: pointer;
-      transition: box-shadow 0.15s, border-color 0.15s;
-    }
-    .rec-student-card:hover { border-color: #bbb; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-    .rec-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .rec-card-bottom { display: flex; gap: 14px; font-size: 13px; color: #888; }
+    .rec-student-card { background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:0.9rem 1.1rem;margin-bottom:10px;cursor:pointer;transition:box-shadow 0.15s,border-color 0.15s; }
+    .rec-student-card:hover { border-color:#bbb;box-shadow:0 2px 8px rgba(0,0,0,0.07); }
+    .rec-card-top { display:flex;align-items:center;gap:8px;margin-bottom:8px; }
+    .rec-card-bottom { display:flex;gap:14px;font-size:13px;color:#888; }
   </style>
 </head>
 <body>
@@ -178,9 +115,7 @@
 <!-- 메인 화면 -->
 <div id="screen-main" class="screen active" style="padding-top:2rem;">
   <h2>📋 영어 듣기 채점 앱</h2>
-  <p style="font-size:14px;color:#888;margin-bottom:1.5rem;">
-    번호를 입력해 로그인하거나<br>선생님 모드에서 명단을 관리하세요.
-  </p>
+  <p style="font-size:14px;color:#888;margin-bottom:1.5rem;">번호를 입력해 로그인하거나<br>선생님 모드에서 명단을 관리하세요.</p>
   <div class="card">
     <div class="label">학생 번호 입력</div>
     <div class="row" style="margin-top:6px;">
@@ -212,7 +147,7 @@
       <p id="add-err" style="font-size:12px;color:#f44336;margin-top:6px;display:none;"></p>
     </div>
     <div class="card">
-      <div id="roster-list"><div class="empty">등록된 학생이 없습니다</div></div>
+      <div id="roster-list"><div class="loading">불러오는 중...</div></div>
     </div>
   </div>
   <div id="panel-records" style="display:none;">
@@ -220,18 +155,14 @@
   </div>
 </div>
 
-<!-- 선생님 - 학생 상세 화면 -->
+<!-- 선생님 학생 상세 화면 -->
 <div id="screen-teacher-detail" class="screen">
   <span class="nav-back" onclick="backToTeacher()">← 전체 기록</span>
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.4rem;">
     <div class="num-badge" id="td-badge" style="width:36px;height:36px;font-size:15px;"></div>
     <h2 id="td-title" style="margin-bottom:0;"></h2>
   </div>
-
-  <!-- 통계 -->
   <div class="stat-row" id="td-stats"></div>
-
-  <!-- 달력 -->
   <div class="section-title" style="margin-top:0.5rem;">달력으로 보기</div>
   <div class="card">
     <div class="cal-header">
@@ -252,12 +183,8 @@
       <span><i style="background:#ffebee;"></i>✕ 3개+</span>
     </div>
   </div>
-
-  <!-- 전체 기록 목록 -->
   <div class="section-title">전체 기록 목록</div>
-  <div class="card">
-    <div id="td-history"></div>
-  </div>
+  <div class="card"><div id="td-history"></div></div>
 </div>
 
 <!-- 학생 화면 -->
@@ -267,8 +194,6 @@
     <h2 id="student-title" style="margin-bottom:0;"></h2>
     <span style="font-size:13px;color:#888;" id="today-date"></span>
   </div>
-
-  <!-- 오늘 입력 -->
   <div class="card">
     <div class="section-title" style="margin-top:0;">오늘 결과 입력</div>
     <div style="display:flex;gap:20px;justify-content:center;padding:0.8rem 0;">
@@ -288,8 +213,6 @@
     <button class="btn-primary" id="save-btn" onclick="saveRecord()" style="width:100%;margin-top:4px;display:none;">저장</button>
     <p id="save-msg" class="save-msg-ok" style="display:none;"></p>
   </div>
-
-  <!-- 이전 날짜 추가 -->
   <div class="card">
     <div class="section-title" style="margin-top:0;">이전 날짜 기록 추가</div>
     <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
@@ -311,8 +234,6 @@
     <p id="past-err" style="font-size:12px;color:#f44336;margin-top:6px;display:none;"></p>
     <p id="past-msg" style="font-size:12px;color:#2e7d32;margin-top:6px;display:none;"></p>
   </div>
-
-  <!-- 달력 -->
   <div class="section-title">달력으로 보기</div>
   <div class="card">
     <div class="cal-header">
@@ -333,8 +254,6 @@
       <span><i style="background:#ffebee;"></i>✕ 3개+</span>
     </div>
   </div>
-
-  <!-- 내 기록 -->
   <div class="section-title">내 기록</div>
   <div class="card">
     <div class="stat-row" id="my-stats"></div>
@@ -342,7 +261,7 @@
   </div>
 </div>
 
-<!-- 수정 모달 (학생용) -->
+<!-- 수정 모달 -->
 <div class="modal-bg" id="edit-modal" style="display:none;" onclick="closeModalBg(event)">
   <div class="modal">
     <h3 id="modal-title">기록 수정</h3>
@@ -368,173 +287,223 @@
   </div>
 </div>
 
-<script>
-  let state = { students: {}, records: {} };
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ★ 여기에 본인의 Firebase 설정값을 넣으세요 ★
+  const firebaseConfig = {
+    apiKey: "AIzaSyBCi89q2XVVwdygnWHERv9B70ycttxDyjU",
+    authDomain: "listening-8f892.firebaseapp.com",
+    projectId: "listening-8f892",
+    storageBucket: "listening-8f892.firebasestorage.app",
+    messagingSenderId: "77424533213",
+    appId: "1:77424533213:web:7ecd4248fb1bcd8a764534",
+    measurementId: "G-82NH80TJ1T"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ── 전역 상태 ──────────────────────────────
+  let students = {};   // { "1": {name:"홍길동"}, ... }
+  let records = {};    // { "1": {"2024-04-01":"O", ...}, ... }
   let currentStudent = null;
   let selectedMark = null;
   let calYear, calMonth;
-  let modalDate = null, modalMark = null;
-  let modalOwner = null; // 'student' or 'teacher'
-
-  // 선생님 상세용
   let tdStudent = null;
   let tdCalYear, tdCalMonth;
+  let modalDate = null, modalMark = null, modalOwner = null;
 
-  function loadState() {
-    try {
-      const s = localStorage.getItem('el_students');
-      const r = localStorage.getItem('el_records');
-      if (s) state.students = JSON.parse(s);
-      if (r) state.records = JSON.parse(r);
-    } catch(e) {}
-  }
-  function saveState() {
-    try {
-      localStorage.setItem('el_students', JSON.stringify(state.students));
-      localStorage.setItem('el_records', JSON.stringify(state.records));
-    } catch(e) {}
+  // ── Firestore 읽기/쓰기 ────────────────────
+  async function loadStudents() {
+    const snap = await getDocs(collection(db, "students"));
+    students = {};
+    snap.forEach(d => { students[d.id] = d.data(); });
   }
 
-  function showScreen(id) {
+  async function loadRecords(num) {
+    const snap = await getDocs(collection(db, "students", num, "records"));
+    records[num] = {};
+    snap.forEach(d => { records[num][d.id] = d.data().mark; });
+  }
+
+  async function saveRecord_db(num, date, mark) {
+    await setDoc(doc(db, "students", num, "records", date), { mark });
+  }
+
+  async function deleteRecord_db(num, date) {
+    await deleteDoc(doc(db, "students", num, "records", date));
+  }
+
+  async function saveStudent_db(num, name) {
+    await setDoc(doc(db, "students", num), { name });
+  }
+
+  async function deleteStudent_db(num) {
+    // 학생 기록 전부 삭제 후 학생 삭제
+    if (records[num]) {
+      for (const date of Object.keys(records[num])) {
+        await deleteDoc(doc(db, "students", num, "records", date));
+      }
+    }
+    await deleteDoc(doc(db, "students", num));
+  }
+
+  // ── 화면 전환 ──────────────────────────────
+  window.showScreen = function(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
   }
 
+  // ── 날짜 유틸 ──────────────────────────────
   function getToday() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   }
   function formatDate(str) {
-    const [y, m, d] = str.split('-');
+    const [y,m,d] = str.split('-');
     return `${y}년 ${parseInt(m)}월 ${parseInt(d)}일`;
   }
 
-  // ── 학생 로그인 ─────────────────────────────
-  function studentLogin() {
+  // ── 학생 로그인 ────────────────────────────
+  window.studentLogin = async function() {
     const num = document.getElementById('login-num').value.trim();
     const err = document.getElementById('login-err');
-    if (!state.students[num]) { err.style.display = 'block'; return; }
-    err.style.display = 'none';
+    if (!students[num]) { err.style.display='block'; return; }
+    err.style.display='none';
+    await loadRecords(num);
     openStudentScreen(num);
   }
 
   function openStudentScreen(num) {
     currentStudent = num;
     selectedMark = null;
-    document.getElementById('student-title').textContent = `${num}번 ${state.students[num].name}`;
+    document.getElementById('student-title').textContent = `${num}번 ${students[num].name}`;
     document.getElementById('today-date').textContent = formatDate(getToday());
-    document.getElementById('save-btn').style.display = 'none';
-    document.getElementById('save-msg').style.display = 'none';
-    document.getElementById('past-err').style.display = 'none';
-    document.getElementById('past-msg').style.display = 'none';
-    document.getElementById('past-date').value = '';
-    document.getElementById('past-mark').value = '';
+    document.getElementById('save-btn').style.display='none';
+    document.getElementById('save-msg').style.display='none';
+    document.getElementById('past-err').style.display='none';
+    document.getElementById('past-msg').style.display='none';
+    document.getElementById('past-date').value='';
+    document.getElementById('past-mark').value='';
 
     const today = getToday();
-    const existing = (state.records[num] || {})[today];
+    const existing = (records[num]||{})[today];
     if (existing) {
       selectedMark = existing;
       ['O','T','X'].forEach(x => {
-        document.getElementById('btn-'+x).className = 'mark-btn' + (x===existing ? ' selected-'+x : '');
+        document.getElementById('btn-'+x).className = 'mark-btn'+(x===existing?' selected-'+x:'');
       });
       const msg = document.getElementById('save-msg');
       msg.textContent = `✓ 오늘 기록: ${existing==='O'?'○ 다 맞음':existing==='T'?'△ 1~2개 틀림':'✕ 3개 이상 틀림'}`;
-      msg.style.display = 'block';
+      msg.style.display='block';
     } else {
-      ['O','T','X'].forEach(m => { document.getElementById('btn-'+m).className = 'mark-btn'; });
+      ['O','T','X'].forEach(m => { document.getElementById('btn-'+m).className='mark-btn'; });
     }
-
     const now = new Date();
-    calYear = now.getFullYear();
-    calMonth = now.getMonth();
+    calYear = now.getFullYear(); calMonth = now.getMonth();
     renderCalendar();
     renderMyHistory(num);
     showScreen('screen-student');
   }
 
-  function selectMark(m) {
+  window.selectMark = function(m) {
     selectedMark = m;
     ['O','T','X'].forEach(x => {
-      document.getElementById('btn-'+x).className = 'mark-btn' + (x===m ? ' selected-'+x : '');
+      document.getElementById('btn-'+x).className = 'mark-btn'+(x===m?' selected-'+x:'');
     });
-    document.getElementById('save-btn').style.display = 'block';
-    document.getElementById('save-msg').style.display = 'none';
+    document.getElementById('save-btn').style.display='block';
+    document.getElementById('save-msg').style.display='none';
   }
 
-  function saveRecord() {
-    if (!selectedMark || !currentStudent) return;
+  window.saveRecord = async function() {
+    if (!selectedMark||!currentStudent) return;
     const today = getToday();
-    if (!state.records[currentStudent]) state.records[currentStudent] = {};
-    state.records[currentStudent][today] = selectedMark;
-    saveState();
+    if (!records[currentStudent]) records[currentStudent]={};
+    records[currentStudent][today] = selectedMark;
+    await saveRecord_db(currentStudent, today, selectedMark);
     const msg = document.getElementById('save-msg');
     msg.textContent = `✓ ${formatDate(today)} 기록이 저장되었습니다.`;
-    msg.style.display = 'block';
-    document.getElementById('save-btn').style.display = 'none';
-    renderCalendar();
-    renderMyHistory(currentStudent);
+    msg.style.display='block';
+    document.getElementById('save-btn').style.display='none';
+    renderCalendar(); renderMyHistory(currentStudent);
   }
 
-  function savePastRecord() {
+  window.savePastRecord = async function() {
     const dateVal = document.getElementById('past-date').value;
     const markVal = document.getElementById('past-mark').value;
     const err = document.getElementById('past-err');
     const msg = document.getElementById('past-msg');
-    err.style.display = 'none'; msg.style.display = 'none';
-    if (!dateVal) { err.textContent = '날짜를 선택하세요.'; err.style.display = 'block'; return; }
-    if (!markVal) { err.textContent = '결과를 선택하세요.'; err.style.display = 'block'; return; }
-    if (!state.records[currentStudent]) state.records[currentStudent] = {};
-    state.records[currentStudent][dateVal] = markVal;
-    saveState();
+    err.style.display='none'; msg.style.display='none';
+    if (!dateVal) { err.textContent='날짜를 선택하세요.'; err.style.display='block'; return; }
+    if (!markVal) { err.textContent='결과를 선택하세요.'; err.style.display='block'; return; }
+    if (!records[currentStudent]) records[currentStudent]={};
+    records[currentStudent][dateVal] = markVal;
+    await saveRecord_db(currentStudent, dateVal, markVal);
     msg.textContent = `✓ ${formatDate(dateVal)} 기록이 추가되었습니다.`;
-    msg.style.display = 'block';
-    document.getElementById('past-date').value = '';
-    document.getElementById('past-mark').value = '';
-    renderCalendar();
-    renderMyHistory(currentStudent);
+    msg.style.display='block';
+    document.getElementById('past-date').value='';
+    document.getElementById('past-mark').value='';
+    renderCalendar(); renderMyHistory(currentStudent);
   }
 
-  // ── 학생 달력 ───────────────────────────────
-  function changeMonth(dir) {
-    calMonth += dir;
-    if (calMonth > 11) { calMonth = 0; calYear++; }
-    if (calMonth < 0)  { calMonth = 11; calYear--; }
+  // ── 달력 ───────────────────────────────────
+  window.changeMonth = function(dir) {
+    calMonth+=dir;
+    if(calMonth>11){calMonth=0;calYear++;}
+    if(calMonth<0){calMonth=11;calYear--;}
     renderCalendar();
   }
 
   function renderCalendar() {
-    renderCalendarFor('cal-title', 'cal-body', calYear, calMonth, currentStudent, 'student');
+    renderCalendarFor('cal-title','cal-body',calYear,calMonth,currentStudent,'student');
   }
 
-  // ── 선생님 상세 화면 ────────────────────────
-  function openTeacherDetail(num) {
+  function renderCalendarFor(titleId, bodyId, year, month, num, owner) {
+    document.getElementById(titleId).textContent = `${year}년 ${month+1}월`;
+    const recs = records[num]||{};
+    const today = getToday();
+    const firstDay = new Date(year,month,1).getDay();
+    const daysInMonth = new Date(year,month+1,0).getDate();
+    let html='';
+    for(let i=0;i<firstDay;i++) html+='<div class="cal-cell empty"></div>';
+    for(let d=1;d<=daysInMonth;d++){
+      const dateStr=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const mark=recs[dateStr];
+      const dow=(firstDay+d-1)%7;
+      const cls=['cal-cell',dow===0?'sun':dow===6?'sat':'',mark?'mark-'+mark:'',dateStr===today?'today':'',mark?'has-record':''].filter(Boolean).join(' ');
+      const click=mark?`onclick="openEditModal('${dateStr}','${mark}','${owner}')"` :'';
+      html+=`<div class="${cls}" ${click}><span class="cal-num">${d}</span>${mark?`<span class="cal-mark">${mark==='O'?'○':mark==='T'?'△':'✕'}</span>`:''}</div>`;
+    }
+    document.getElementById(bodyId).innerHTML=html;
+  }
+
+  // ── 선생님 상세 ────────────────────────────
+  window.openTeacherDetail = async function(num) {
     tdStudent = num;
-    const s = state.students[num];
     document.getElementById('td-badge').textContent = num;
-    document.getElementById('td-title').textContent = `${num}번 ${s.name}`;
+    document.getElementById('td-title').textContent = `${num}번 ${students[num].name}`;
+    document.getElementById('td-history').innerHTML = '<div class="loading">불러오는 중...</div>';
+    await loadRecords(num);
     const now = new Date();
-    tdCalYear = now.getFullYear();
-    tdCalMonth = now.getMonth();
-    renderTdStats();
-    renderTdCalendar();
-    renderTdHistory();
+    tdCalYear=now.getFullYear(); tdCalMonth=now.getMonth();
+    renderTdStats(); renderTdCalendar(); renderTdHistory();
     showScreen('screen-teacher-detail');
   }
 
-  function backToTeacher() {
+  window.backToTeacher = function() {
     showScreen('screen-teacher');
-    if (document.getElementById('tab-records').classList.contains('active') ||
-        document.getElementById('panel-records').style.display === 'block') {
-      renderAllRecords();
-    }
+    if(document.getElementById('panel-records').style.display==='block') renderAllRecords();
   }
 
   function renderTdStats() {
-    const records = state.records[tdStudent] || {};
-    const dates = Object.keys(records);
-    const counts = { O:0, T:0, X:0 };
-    dates.forEach(d => counts[records[d]]++);
-    document.getElementById('td-stats').innerHTML = `
+    const recs=records[tdStudent]||{};
+    const dates=Object.keys(recs);
+    const counts={O:0,T:0,X:0};
+    dates.forEach(d=>counts[recs[d]]++);
+    document.getElementById('td-stats').innerHTML=`
       <div class="stat-card"><div class="stat-num" style="color:#2e7d32;">${counts.O}</div><div class="stat-lbl">○ 다 맞음</div></div>
       <div class="stat-card"><div class="stat-num" style="color:#e65100;">${counts.T}</div><div class="stat-lbl">△ 1~2개</div></div>
       <div class="stat-card"><div class="stat-num" style="color:#c62828;">${counts.X}</div><div class="stat-lbl">✕ 3개+</div></div>
@@ -542,212 +511,175 @@
     `;
   }
 
-  function changeTdMonth(dir) {
-    tdCalMonth += dir;
-    if (tdCalMonth > 11) { tdCalMonth = 0; tdCalYear++; }
-    if (tdCalMonth < 0)  { tdCalMonth = 11; tdCalYear--; }
+  window.changeTdMonth = function(dir) {
+    tdCalMonth+=dir;
+    if(tdCalMonth>11){tdCalMonth=0;tdCalYear++;}
+    if(tdCalMonth<0){tdCalMonth=11;tdCalYear--;}
     renderTdCalendar();
   }
 
   function renderTdCalendar() {
-    renderCalendarFor('td-cal-title', 'td-cal-body', tdCalYear, tdCalMonth, tdStudent, 'teacher');
+    renderCalendarFor('td-cal-title','td-cal-body',tdCalYear,tdCalMonth,tdStudent,'teacher');
   }
 
   function renderTdHistory() {
-    const records = state.records[tdStudent] || {};
-    const dates = Object.keys(records).sort().reverse();
-    const el = document.getElementById('td-history');
-    if (dates.length === 0) { el.innerHTML = '<div class="empty">기록이 없습니다</div>'; return; }
-    el.innerHTML = dates.map(d => `
+    const recs=records[tdStudent]||{};
+    const dates=Object.keys(recs).sort().reverse();
+    const el=document.getElementById('td-history');
+    if(dates.length===0){el.innerHTML='<div class="empty">기록이 없습니다</div>';return;}
+    el.innerHTML=dates.map(d=>`
       <div class="history-item">
         <span style="font-size:14px;">${formatDate(d)}</span>
-        <span class="badge-${records[d]}">${records[d]==='O'?'○':records[d]==='T'?'△':'✕'}</span>
+        <span class="badge-${recs[d]}">${recs[d]==='O'?'○':recs[d]==='T'?'△':'✕'}</span>
       </div>
     `).join('');
   }
 
-  // ── 공통 달력 렌더 ──────────────────────────
-  function renderCalendarFor(titleId, bodyId, year, month, studentNum, owner) {
-    document.getElementById(titleId).textContent = `${year}년 ${month+1}월`;
-    const records = state.records[studentNum] || {};
-    const today = getToday();
-    const firstDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month+1, 0).getDate();
-    let html = '';
-    for (let i = 0; i < firstDay; i++) html += '<div class="cal-cell empty"></div>';
-    for (let d = 1; d <= daysInMonth; d++) {
-      const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      const mark = records[dateStr];
-      const dow = (firstDay + d - 1) % 7;
-      const cls = [
-        'cal-cell',
-        dow===0 ? 'sun' : dow===6 ? 'sat' : '',
-        mark ? 'mark-'+mark : '',
-        dateStr===today ? 'today' : '',
-        mark ? 'has-record' : ''
-      ].filter(Boolean).join(' ');
-      const click = mark ? `onclick="openEditModal('${dateStr}','${mark}','${owner}')"` : '';
-      html += `<div class="${cls}" ${click}>
-        <span class="cal-num">${d}</span>
-        ${mark ? `<span class="cal-mark">${mark==='O'?'○':mark==='T'?'△':'✕'}</span>` : ''}
-      </div>`;
-    }
-    document.getElementById(bodyId).innerHTML = html;
-  }
-
-  // ── 수정 모달 ───────────────────────────────
-  function openEditModal(dateStr, mark, owner) {
-    modalDate = dateStr;
-    modalMark = mark;
-    modalOwner = owner;
-    document.getElementById('modal-title').textContent = `${formatDate(dateStr)} 수정`;
-    ['O','T','X'].forEach(x => {
-      document.getElementById('mbtn-'+x).className = 'modal-mark-btn' + (x===mark ? ' selected-'+x : '');
+  // ── 수정 모달 ──────────────────────────────
+  window.openEditModal = function(dateStr, mark, owner) {
+    modalDate=dateStr; modalMark=mark; modalOwner=owner;
+    document.getElementById('modal-title').textContent=`${formatDate(dateStr)} 수정`;
+    ['O','T','X'].forEach(x=>{
+      document.getElementById('mbtn-'+x).className='modal-mark-btn'+(x===mark?' selected-'+x:'');
     });
-    document.getElementById('edit-modal').style.display = 'flex';
+    document.getElementById('edit-modal').style.display='flex';
   }
 
-  function selectModalMark(m) {
-    modalMark = m;
-    ['O','T','X'].forEach(x => {
-      document.getElementById('mbtn-'+x).className = 'modal-mark-btn' + (x===m ? ' selected-'+x : '');
+  window.selectModalMark = function(m) {
+    modalMark=m;
+    ['O','T','X'].forEach(x=>{
+      document.getElementById('mbtn-'+x).className='modal-mark-btn'+(x===m?' selected-'+x:'');
     });
   }
 
-  function saveModalRecord() {
-    if (!modalDate || !modalMark) return;
-    const target = modalOwner === 'teacher' ? tdStudent : currentStudent;
-    if (!state.records[target]) state.records[target] = {};
-    state.records[target][modalDate] = modalMark;
-    saveState();
+  window.saveModalRecord = async function() {
+    if(!modalDate||!modalMark) return;
+    const target=modalOwner==='teacher'?tdStudent:currentStudent;
+    if(!records[target]) records[target]={};
+    records[target][modalDate]=modalMark;
+    await saveRecord_db(target, modalDate, modalMark);
     closeModal();
-    if (modalOwner === 'teacher') {
-      renderTdStats(); renderTdCalendar(); renderTdHistory();
-    } else {
-      renderCalendar(); renderMyHistory(currentStudent);
-    }
+    if(modalOwner==='teacher'){renderTdStats();renderTdCalendar();renderTdHistory();}
+    else{renderCalendar();renderMyHistory(currentStudent);}
   }
 
-  function deleteModalRecord() {
-    if (!modalDate) return;
-    if (!confirm(`${formatDate(modalDate)} 기록을 삭제할까요?`)) return;
-    const target = modalOwner === 'teacher' ? tdStudent : currentStudent;
-    delete state.records[target][modalDate];
-    saveState();
+  window.deleteModalRecord = async function() {
+    if(!modalDate) return;
+    if(!confirm(`${formatDate(modalDate)} 기록을 삭제할까요?`)) return;
+    const target=modalOwner==='teacher'?tdStudent:currentStudent;
+    delete records[target][modalDate];
+    await deleteRecord_db(target, modalDate);
     closeModal();
-    if (modalOwner === 'teacher') {
-      renderTdStats(); renderTdCalendar(); renderTdHistory();
-    } else {
-      renderCalendar(); renderMyHistory(currentStudent);
-    }
+    if(modalOwner==='teacher'){renderTdStats();renderTdCalendar();renderTdHistory();}
+    else{renderCalendar();renderMyHistory(currentStudent);}
   }
 
-  function closeModal() {
-    document.getElementById('edit-modal').style.display = 'none';
-    modalDate = null; modalMark = null; modalOwner = null;
+  window.closeModal = function() {
+    document.getElementById('edit-modal').style.display='none';
+    modalDate=null; modalMark=null; modalOwner=null;
   }
-  function closeModalBg(e) {
-    if (e.target.id === 'edit-modal') closeModal();
+  window.closeModalBg = function(e) {
+    if(e.target.id==='edit-modal') closeModal();
   }
 
-  // ── 학생 내 기록 ────────────────────────────
+  // ── 내 기록 ────────────────────────────────
   function renderMyHistory(num) {
-    const records = state.records[num] || {};
-    const dates = Object.keys(records).sort().reverse();
-    const counts = { O:0, T:0, X:0 };
-    dates.forEach(d => counts[records[d]]++);
-    document.getElementById('my-stats').innerHTML = `
+    const recs=records[num]||{};
+    const dates=Object.keys(recs).sort().reverse();
+    const counts={O:0,T:0,X:0};
+    dates.forEach(d=>counts[recs[d]]++);
+    document.getElementById('my-stats').innerHTML=`
       <div class="stat-card"><div class="stat-num" style="color:#2e7d32;">${counts.O}</div><div class="stat-lbl">○ 다 맞음</div></div>
       <div class="stat-card"><div class="stat-num" style="color:#e65100;">${counts.T}</div><div class="stat-lbl">△ 1~2개</div></div>
       <div class="stat-card"><div class="stat-num" style="color:#c62828;">${counts.X}</div><div class="stat-lbl">✕ 3개+</div></div>
     `;
-    const histEl = document.getElementById('my-history');
-    if (dates.length === 0) { histEl.innerHTML = '<div class="empty">아직 기록이 없습니다</div>'; return; }
-    histEl.innerHTML = dates.map(d => `
+    const histEl=document.getElementById('my-history');
+    if(dates.length===0){histEl.innerHTML='<div class="empty">아직 기록이 없습니다</div>';return;}
+    histEl.innerHTML=dates.map(d=>`
       <div class="history-item">
         <span style="font-size:14px;">${formatDate(d)}</span>
-        <span class="badge-${records[d]}">${records[d]==='O'?'○':records[d]==='T'?'△':'✕'}</span>
+        <span class="badge-${recs[d]}">${recs[d]==='O'?'○':recs[d]==='T'?'△':'✕'}</span>
       </div>
     `).join('');
   }
 
-  // ── 명단 관리 ───────────────────────────────
-  function addStudent() {
-    const num = document.getElementById('add-num').value.trim();
-    const name = document.getElementById('add-name').value.trim();
-    const err = document.getElementById('add-err');
-    if (!num||isNaN(num)) { err.textContent='번호를 입력하세요.'; err.style.display='block'; return; }
-    if (!name) { err.textContent='이름을 입력하세요.'; err.style.display='block'; return; }
-    if (state.students[num]) { err.textContent='이미 등록된 번호입니다.'; err.style.display='block'; return; }
+  // ── 명단 관리 ──────────────────────────────
+  window.addStudent = async function() {
+    const num=document.getElementById('add-num').value.trim();
+    const name=document.getElementById('add-name').value.trim();
+    const err=document.getElementById('add-err');
+    if(!num||isNaN(num)){err.textContent='번호를 입력하세요.';err.style.display='block';return;}
+    if(!name){err.textContent='이름을 입력하세요.';err.style.display='block';return;}
+    if(students[num]){err.textContent='이미 등록된 번호입니다.';err.style.display='block';return;}
     err.style.display='none';
-    state.students[num] = { name };
-    saveState();
+    students[num]={name};
+    await saveStudent_db(num, name);
     document.getElementById('add-num').value='';
     document.getElementById('add-name').value='';
     renderRoster();
   }
 
-  function removeStudent(num) {
-    if (!confirm(`${num}번 ${state.students[num].name} 학생을 삭제할까요?`)) return;
-    delete state.students[num]; delete state.records[num];
-    saveState(); renderRoster();
+  window.removeStudent = async function(num) {
+    if(!confirm(`${num}번 ${students[num].name} 학생을 삭제할까요?`)) return;
+    await deleteStudent_db(num);
+    delete students[num]; delete records[num];
+    renderRoster();
   }
 
   function renderRoster() {
-    const nums = Object.keys(state.students).sort((a,b) => parseInt(a)-parseInt(b));
-    const el = document.getElementById('roster-list');
-    if (nums.length===0) { el.innerHTML='<div class="empty">등록된 학생이 없습니다</div>'; return; }
-    el.innerHTML = nums.map(n => `
+    const nums=Object.keys(students).sort((a,b)=>parseInt(a)-parseInt(b));
+    const el=document.getElementById('roster-list');
+    if(nums.length===0){el.innerHTML='<div class="empty">등록된 학생이 없습니다</div>';return;}
+    el.innerHTML=nums.map(n=>`
       <div class="student-row" onclick="openTeacherDetail('${n}')">
         <div class="num-badge">${n}</div>
-        <span style="flex:1;font-size:14px;">${state.students[n].name}</span>
+        <span style="flex:1;font-size:14px;">${students[n].name}</span>
         <span style="font-size:12px;color:#aaa;margin-right:4px;">기록 보기 →</span>
         <button class="delete-btn" onclick="event.stopPropagation();removeStudent('${n}')">삭제</button>
       </div>
     `).join('');
   }
 
-  // ── 전체 기록 탭 ────────────────────────────
   function renderAllRecords() {
-    const el = document.getElementById('all-records-list');
-    const nums = Object.keys(state.students).sort((a,b) => parseInt(a)-parseInt(b));
-    if (nums.length===0) { el.innerHTML='<div class="empty">등록된 학생이 없습니다</div>'; return; }
-    el.innerHTML = nums.map(n => {
-      const records = state.records[n]||{};
-      const dates = Object.keys(records).sort().reverse();
-      const counts = {O:0,T:0,X:0};
-      dates.forEach(d => counts[records[d]]++);
-      const recent = dates.slice(0,3).map(d =>
-        `<span class="badge-${records[d]}">${records[d]==='O'?'○':records[d]==='T'?'△':'✕'}</span>`
-      ).join('');
-      return `
-        <div class="rec-student-card" onclick="openTeacherDetail('${n}')">
-          <div class="rec-card-top">
-            <div class="num-badge">${n}</div>
-            <span style="font-weight:600;font-size:14px;">${state.students[n].name}</span>
-            <span style="margin-left:auto;display:flex;gap:4px;align-items:center;">${recent}</span>
-          </div>
-          <div class="rec-card-bottom">
-            <span style="color:#2e7d32;">○ ${counts.O}회</span>
-            <span style="color:#e65100;">△ ${counts.T}회</span>
-            <span style="color:#c62828;">✕ ${counts.X}회</span>
-            <span style="margin-left:auto;">총 ${dates.length}회 · 상세 보기 →</span>
-          </div>
+    const el=document.getElementById('all-records-list');
+    const nums=Object.keys(students).sort((a,b)=>parseInt(a)-parseInt(b));
+    if(nums.length===0){el.innerHTML='<div class="empty">등록된 학생이 없습니다</div>';return;}
+    el.innerHTML=nums.map(n=>{
+      const recs=records[n]||{};
+      const dates=Object.keys(recs).sort().reverse();
+      const counts={O:0,T:0,X:0};
+      dates.forEach(d=>counts[recs[d]]++);
+      const recent=dates.slice(0,3).map(d=>`<span class="badge-${recs[d]}">${recs[d]==='O'?'○':recs[d]==='T'?'△':'✕'}</span>`).join('');
+      return `<div class="rec-student-card" onclick="openTeacherDetail('${n}')">
+        <div class="rec-card-top">
+          <div class="num-badge">${n}</div>
+          <span style="font-weight:600;font-size:14px;">${students[n].name}</span>
+          <span style="margin-left:auto;display:flex;gap:4px;align-items:center;">${recent}</span>
         </div>
-      `;
+        <div class="rec-card-bottom">
+          <span style="color:#2e7d32;">○ ${counts.O}회</span>
+          <span style="color:#e65100;">△ ${counts.T}회</span>
+          <span style="color:#c62828;">✕ ${counts.X}회</span>
+          <span style="margin-left:auto;">총 ${dates.length}회 · 상세 보기 →</span>
+        </div>
+      </div>`;
     }).join('');
   }
 
-  function switchTab(t) {
-    document.getElementById('tab-roster').classList.toggle('active', t==='roster');
-    document.getElementById('tab-records').classList.toggle('active', t==='records');
-    document.getElementById('panel-roster').style.display = t==='roster'?'block':'none';
-    document.getElementById('panel-records').style.display = t==='records'?'block':'none';
-    if (t==='records') renderAllRecords();
+  window.switchTab = function(t) {
+    document.getElementById('tab-roster').classList.toggle('active',t==='roster');
+    document.getElementById('tab-records').classList.toggle('active',t==='records');
+    document.getElementById('panel-roster').style.display=t==='roster'?'block':'none';
+    document.getElementById('panel-records').style.display=t==='records'?'block':'none';
+    if(t==='records') renderAllRecords();
   }
 
-  loadState();
-  renderRoster();
+  // ── 초기화 ─────────────────────────────────
+  async function init() {
+    await loadStudents();
+    renderRoster();
+  }
+  init();
 </script>
 </body>
 </html>
